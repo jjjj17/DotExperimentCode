@@ -1,0 +1,26 @@
+{
+  "name": "dotexperimentcode",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjjj17/DotExperimentCode.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jjjj17/DotExperimentCode/issues"
+  },
+  "homepage": "https://github.com/jjjj17/DotExperimentCode#readme",
+  "dependencies": {
+    "@jspsych/plugin-html-button-response": "^2.1.0",
+    "@jspsych/plugin-html-keyboard-response": "^2.1.0",
+    "jspsych": "^8.2.3"
+  }
+}
