@@ -120,11 +120,11 @@
 // ─── CONFIG ────────────────────────────────────────────────────────────────
 const N_BLOCKS = 16;
 const BLOCK_DURATION_MS = 90000;
-const FIXATION_MS = 500;
-const ITI_MS = 1250;
+const FIXATION_MS = 700;
+const ITI_MS = 1050;
 const N_DOTS = 100;
-const RED_MAJORITY = 51;
-const BLUE_MAJORITY = 51;
+const RED_MAJORITY = 52;
+const BLUE_MAJORITY = 52;
 
 const GRID_ROWS = 10;
 const GRID_COLS = 10;
@@ -184,7 +184,6 @@ function generateGridPositions() {
 }
 
 function drawDots(condition_color) {
-  // condition_color: 'red' (51 red, 49 blue) or 'blue' (49 red, 51 blue)
   const redCount = condition_color === 'red' ? RED_MAJORITY : N_DOTS - BLUE_MAJORITY;
   const positions = generateGridPositions();
 
@@ -213,7 +212,8 @@ function buildDotStimulus(condition_color) {
   wrapper.appendChild(drawDots(condition_color));
   const bar = document.createElement('div');
   bar.className = 'instruction-bar';
-  bar.textContent = "More red? Press Z     More blue? Press M";
+  bar.textContent = "If you think there are more red dots, press Z. If you think there are more blue dots, press M.";
+  // SHOULD THIS BE RANDOMIZED?
   wrapper.appendChild(bar);
   return wrapper.outerHTML;
 }
@@ -235,14 +235,15 @@ timeline.push({
     <div class="block-info">
       <h1>Dot Counting Task</h1>
       <p style="max-width:520px;margin:0 auto 24px;line-height:1.6;color:var(--accent);">
-        Each trial shows a grid of 100 dots — mostly red or mostly blue (51 vs 49).<br><br>
+        Each trial shows a grid of 100 dots — mostly red or mostly blue (52 vs 48).<br><br>
         Press <strong>Z</strong> if you think there are more <strong>red</strong> dots.<br>
         Press <strong>M</strong> if you think there are more <strong>blue</strong> dots.<br><br>
-        Each block lasts 90 seconds. Complete as many trials as you can.<br>
-        At the end you will see your score. One block will be randomly chosen for your bonus payment.
+        Each block lasts 90 seconds. Complete as many trials as you see fit.<br>
+        At the end of the experiment, one block will be randomly chosen for your bonus payment.
       </p>
       <p>Press <strong>Start</strong> when ready.</p>
     </div>`,
+  // HERE I THINK ANOTHER INSTRUCTION PAGE IS NEEDED WHERE YOU SHOW THE PAYOFF STRUCTURE (GAINS/LOSSES) FOR EACH CONDITION
   choices: ['Start'],
 });
 
@@ -303,7 +304,7 @@ for (let blockIdx = 0; blockIdx < N_BLOCKS; blockIdx++) {
     stimulus: function() {
       currentDotColor = Math.random() < 0.5 ? 'red' : 'blue';
       return `<canvas id="dot-canvas" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}"></canvas>
-              <div class="instruction-bar">More red? Press Z &nbsp;&nbsp;&nbsp; More blue? Press M</div>`;
+              <div class="instruction-bar">If you think there are more red dots, press Z. If you think there are more blue dots, press M.</div>`;
     },
     choices: ['z', 'm'],
     response_ends_trial: true,
@@ -389,6 +390,7 @@ for (let blockIdx = 0; blockIdx < N_BLOCKS; blockIdx++) {
           ${isBonusBlock ? '<p style="color:#f5c842;margin-top:16px;">★ This is your bonus block!</p>' : ''}
           <p>Press Continue when ready.</p>
         </div>`;
+        // We shouldn't really show per block performance, it's a placeholder to have the feature on the repo if we need it later. 
     },
     choices: ['Continue'],
   });
@@ -400,6 +402,7 @@ function showEndScreen() {
   const bonusClamped = Math.max(0, bonusRaw);
   // Scale to €0–€4: max possible score in a block ~= (90000/(500+1250+avg_rt)) * gain
   // We'll just linearly cap at a reference max of 200 pts = €4
+  // Need to adjust the payment based on real experimental performance
   const REF_MAX = 200;
   const bonusEuros = Math.min(4.0, (bonusClamped / REF_MAX) * 4.0).toFixed(2);
 
@@ -410,7 +413,7 @@ function showEndScreen() {
       <p style="margin-top:24px;">Bonus block: <strong>Block ${bonusBlockIndex + 1}</strong></p>
       <p>Bonus block score: <strong>${bonusRaw} pts</strong></p>
       <p>Estimated bonus: <strong>€${bonusEuros}</strong></p>
-      <p style="margin-top:24px;color:var(--dim);">Please inform the experimenter that you have finished.</p>
+      <p style="margin-top:24px;color:var(--dim);">Please proceed to end the experiment.</p>
     </div>`;
 
   // ── DATA SAVE ──
