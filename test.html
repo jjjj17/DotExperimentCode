@@ -19,17 +19,10 @@
       color: var(--text);
       font-family: 'Courier New', monospace;
     }
-    .jspsych-display-element {
-      background-color: var(--bg);
-    }
-    .jspsych-content {
-      max-width: 900px;
-    }
+    .jspsych-display-element { background-color: var(--bg); }
+    .jspsych-content { max-width: 900px; }
 
-    #dot-canvas {
-      display: block;
-      margin: 0 auto;
-    }
+    #dot-canvas { display: block; margin: 0 auto; }
 
     .instruction-bar {
       text-align: center;
@@ -39,55 +32,49 @@
       letter-spacing: 0.05em;
     }
 
-    .block-info {
+    .page {
       text-align: center;
       padding: 40px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
     }
-    .block-info h1 {
-      font-size: 2em;
-      margin-bottom: 10px;
-      color: var(--accent);
-    }
-    .block-info .condition-label {
-      font-size: 1.1em;
-      color: var(--dim);
-      margin-bottom: 30px;
-    }
-    .block-info .payoff-table {
-      display: inline-block;
-      border: 1px solid var(--dim);
+    .page h1 { font-size: 1.8em; color: var(--accent); margin-bottom: 16px; }
+    .page h2 { font-size: 1.3em; color: var(--accent); margin-bottom: 12px; }
+    .page p  { color: var(--dim); margin: 10px 0; font-size: 0.97em; }
+    .page strong { color: var(--text); }
+
+    .payoff-matrix {
       border-collapse: collapse;
-      margin-bottom: 30px;
+      margin: 24px auto;
+      font-size: 0.95em;
     }
-    .block-info .payoff-table td {
-      padding: 8px 20px;
+    .payoff-matrix th, .payoff-matrix td {
       border: 1px solid var(--dim);
-      font-size: 1em;
+      padding: 9px 20px;
+      text-align: center;
     }
+    .payoff-matrix th { color: var(--dim); font-weight: normal; }
+    .gain-val { color: #7ec87e; }
+    .loss-val { color: #e07070; }
+
+    .block-info { text-align: center; padding: 40px 20px; }
+    .block-info h1 { font-size: 2em; color: var(--accent); margin-bottom: 10px; }
+    .block-info .payoff-table { display: inline-block; border: 1px solid var(--dim); border-collapse: collapse; margin-bottom: 30px; }
+    .block-info .payoff-table td { padding: 8px 20px; border: 1px solid var(--dim); font-size: 1em; }
     .block-info .payoff-table .label { color: var(--dim); }
     .block-info .payoff-table .gain  { color: #7ec87e; }
     .block-info .payoff-table .loss  { color: #e07070; }
-    .block-info p {
-      color: var(--dim);
-      font-size: 0.95em;
-    }
+    .block-info p { color: var(--dim); font-size: 0.95em; }
 
-    .block-end {
-      text-align: center;
-      padding: 40px 20px;
-    }
+    .block-end { text-align: center; padding: 40px 20px; }
     .block-end h1 { font-size: 1.8em; color: var(--accent); margin-bottom: 20px; }
     .block-end .score-line { font-size: 1.2em; margin: 8px 0; }
-    .block-end .score-val { color: #7ec87e; }
+    .block-end .score-val   { color: #7ec87e; }
     .block-end .penalty-val { color: #e07070; }
     .block-end p { color: var(--dim); margin-top: 20px; font-size: 0.9em; }
 
-    .end-screen { text-align: center; padding: 60px 20px; }
-    .end-screen h1 { font-size: 2em; color: var(--accent); margin-bottom: 20px; }
-    .end-screen p { color: var(--dim); font-size: 1em; margin: 8px 0; }
-
     .fixation { font-size: 48px; color: white; }
-    .iti-text  { font-size: 18px; color: var(--dim); }
 
     .jspsych-btn {
       background: transparent;
@@ -100,27 +87,35 @@
       letter-spacing: 0.08em;
       transition: background 0.2s, color 0.2s;
     }
-    .jspsych-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
+    .jspsych-btn:hover { background: var(--accent); color: var(--bg); }
+
+    .check-result { text-align: center; padding: 50px 20px; }
+    .check-result h1 { font-size: 2em; margin-bottom: 16px; }
+    .check-result p  { color: var(--dim); font-size: 1em; margin: 8px 0; }
+    .pass { color: #7ec87e; }
+    .fail { color: #e07070; }
   </style>
 </head>
 <body>
 <script>
 // ─── CONFIG ────────────────────────────────────────────────────────────────
-const N_BLOCKS           = 16;
-const BLOCK_DURATION_MS  = 90000;
-const FIXATION_MS        = 700;
-const ITI_MS             = 1050;
-const N_DOTS             = 100;
-const RED_MAJORITY       = 52;
-const BLUE_MAJORITY      = 52;
-
-const GRID_ROWS   = 10;
-const GRID_COLS   = 10;
-const CANVAS_SIZE = 480;
-const DOT_RADIUS  = 14;
+const N_BLOCKS             = 16;
+const BLOCK_DURATION_MS    = 90000;
+const PRACTICE_DURATION_MS = 30000;
+const PERF_CHECK_TRIALS    = 10;
+const PERF_CHECK_DURATION  = 60000;
+const PERF_CHECK_MIN_ACC   = 0.70;
+const FIXATION_MS          = 700;
+const ITI_MS               = 1050;
+const N_DOTS               = 100;
+const RED_MAJORITY         = 52;
+const BLUE_MAJORITY        = 52;
+const GRID_ROWS            = 10;
+const GRID_COLS            = 10;
+const CANVAS_SIZE          = 480;
+const DOT_RADIUS           = 14;
+const REF_MAX              = 200; // TODO: calibrate from pilot data
+const CONTACT_EMAIL        = 'placeholder@yyy.com';
 
 const CONDITIONS = [
   { label: 'High Gain / High Penalty', gain: 10, penalty: 3 },
@@ -130,16 +125,11 @@ const CONDITIONS = [
 ];
 
 // ─── SESSION SETUP ─────────────────────────────────────────────────────────
-
-// Prolific participant ID from URL param
-const urlParams     = new URLSearchParams(window.location.search);
+const urlParams      = new URLSearchParams(window.location.search);
 const PARTICIPANT_ID = urlParams.get('PROLIFIC_PID') || 'unknown';
+const USER_AGENT     = navigator.userAgent;
+const SCREEN_RES     = `${screen.width}x${screen.height}`;
 
-// Client info (grabbed once at load)
-const USER_AGENT       = navigator.userAgent;
-const SCREEN_RESOLUTION = `${screen.width}x${screen.height}`;
-
-// Block order: 4 reps of each condition, shuffled
 function buildBlockOrder() {
   let arr = [];
   CONDITIONS.forEach(c => { for (let i = 0; i < 4; i++) arr.push(c); });
@@ -149,17 +139,13 @@ function buildBlockOrder() {
   }
   return arr;
 }
-const blockOrder = buildBlockOrder();
+const blockOrder      = buildBlockOrder();
+const bonusBlockIndex = Math.floor(Math.random() * N_BLOCKS); // pre-selected at load, not shown until end
 
-// Bonus block pre-selected at load (not revealed until end)
-const bonusBlockIndex = Math.floor(Math.random() * N_BLOCKS);
-
-// Data stores
-const allTrialData = [];
-const blockScores  = new Array(N_BLOCKS).fill(null);
-
-// Global trial counter across all blocks
+const allTrialData    = [];
+const blockScores     = new Array(N_BLOCKS).fill(null);
 let globalTrialNumber = 0;
+let cumulativeScore   = 0;
 
 // ─── HELPERS ───────────────────────────────────────────────────────────────
 function shuffle(arr) {
@@ -173,71 +159,292 @@ function shuffle(arr) {
 function generateGridPositions() {
   const spacing = CANVAS_SIZE / GRID_COLS;
   const positions = [];
-  for (let r = 0; r < GRID_ROWS; r++) {
-    for (let c = 0; c < GRID_COLS; c++) {
+  for (let r = 0; r < GRID_ROWS; r++)
+    for (let c = 0; c < GRID_COLS; c++)
       positions.push([(c + 0.5) * spacing, (r + 0.5) * spacing]);
-    }
-  }
   return shuffle(positions);
 }
 
-// ─── jsPSYCH INIT ──────────────────────────────────────────────────────────
-const jsPsych = initJsPsych({
-  on_finish: function() { showEndScreen(); }
-});
+// makeTrial: returns [fixation, dots, iti] trial nodes.
+// dotColorRef is a shared { value } object so on_load and on_finish see the same colour.
+function makeTrial(dotColorRef, onFinishFn) {
+  return [
+    {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: '<div class="fixation">+</div>',
+      choices: 'NO_KEYS',
+      trial_duration: FIXATION_MS,
+    },
+    {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: function() {
+        dotColorRef.value = Math.random() < 0.5 ? 'red' : 'blue';
+        return `<canvas id="dot-canvas" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}"></canvas>
+                <div class="instruction-bar">More red dots → Z &nbsp;|&nbsp; More blue dots → M</div>`;
+      },
+      choices: ['z', 'm'],
+      response_ends_trial: true,
+      trial_duration: null,
+      on_load: function() {
+        const canvas    = document.getElementById('dot-canvas');
+        const ctx       = canvas.getContext('2d');
+        const redCount  = dotColorRef.value === 'red' ? RED_MAJORITY : N_DOTS - BLUE_MAJORITY;
+        const positions = generateGridPositions();
+        ctx.fillStyle = '#4a4a4a';
+        ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+        for (let i = 0; i < N_DOTS; i++) {
+          const [x, y] = positions[i];
+          ctx.beginPath();
+          ctx.arc(x, y, DOT_RADIUS, 0, 2 * Math.PI);
+          ctx.fillStyle = i < redCount ? '#e05555' : '#5588e0';
+          ctx.fill();
+        }
+      },
+      on_finish: onFinishFn,
+    },
+    {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: '',
+      choices: 'NO_KEYS',
+      trial_duration: ITI_MS,
+    },
+  ];
+}
 
-// ─── TIMELINE ──────────────────────────────────────────────────────────────
+// ─── jsPSYCH INIT ──────────────────────────────────────────────────────────
+const jsPsych = initJsPsych({ on_finish: function() { console.log('Experiment complete.'); } });
+
 const timeline = [];
 
-// Instructions
+// ── PAGE 1a: Welcome ──────────────────────────────────────────────────────
 timeline.push({
   type: jsPsychHtmlButtonResponse,
   stimulus: `
-    <div class="block-info">
-      <h1>Dot Counting Task</h1>
-      <p style="max-width:520px;margin:0 auto 24px;line-height:1.6;color:var(--accent);">
-        Each trial shows a grid of 100 dots — mostly red or mostly blue (52 vs 48).<br><br>
-        Press <strong>Z</strong> if you think there are more <strong>red</strong> dots.<br>
-        Press <strong>M</strong> if you think there are more <strong>blue</strong> dots.<br><br>
-        Each block lasts 90 seconds. Complete as many trials as you can.<br>
-        At the end of the experiment, one block will be randomly chosen for your bonus payment.
+    <div class="page">
+      <h1>Welcome to the DCT1 Experiment.</h1>
+      <p><em>S2CH — Paris School of Economics</em></p>
+      <p style="margin-top:24px;">
+        This experiment consists of <strong>16 blocks</strong> of a <strong>Dot Counting Task</strong>.
+        Each trial shows a matrix of 100 dots — either a majority of
+        <strong>red</strong> (52) or <strong>blue</strong> (52) dots.
+        You must select the <strong>colour of the majority</strong> as quickly and accurately as possible.
       </p>
-      <p>Press <strong>Start</strong> when ready.</p>
+      <p>
+        Each block lasts <strong>90 seconds</strong>. Complete as many trials as you see fit —
+        there is no minimum or maximum number of trials per block.
+      </p>
+      <p>
+        Press <strong>Z</strong> for more <strong>red</strong> dots.<br>
+        Press <strong>M</strong> for more <strong>blue</strong> dots.
+      </p>
+      <p style="margin-top:16px;">On the next page you will find information about payments and rewards.</p>
     </div>`,
-  // TODO: add a second instruction page showing the payoff structure across all 4 conditions
-  choices: ['Start'],
+  choices: ['Next →'],
 });
 
-// ─── BLOCK LOOP ────────────────────────────────────────────────────────────
+// ── PAGE 1b: Payments & rewards ───────────────────────────────────────────
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `
+    <div class="page">
+      <h1>Payments &amp; Rewards</h1>
+      <p>
+        You are <span class="gain-val">rewarded for correct answers</span>
+        and <span class="loss-val">penalised for wrong ones</span>.
+        Each block is randomly assigned to one of 4 payment configurations:
+      </p>
+      <table class="payoff-matrix">
+        <tr>
+          <th></th>
+          <th>Low Penalty (−1 pt)</th>
+          <th>High Penalty (−3 pts)</th>
+        </tr>
+        <tr>
+          <th>High Gain (+10 pts)</th>
+          <td><span class="gain-val">+10</span> / <span class="loss-val">−1</span></td>
+          <td><span class="gain-val">+10</span> / <span class="loss-val">−3</span></td>
+        </tr>
+        <tr>
+          <th>Low Gain (+5 pts)</th>
+          <td><span class="gain-val">+5</span> / <span class="loss-val">−1</span></td>
+          <td><span class="gain-val">+5</span> / <span class="loss-val">−3</span></td>
+        </tr>
+      </table>
+      <p>
+        At the start of the experiment, <strong>one block</strong> is randomly pre-selected
+        to determine your bonus payment. The selected block and your bonus will be revealed at the end.
+      </p>
+      <p>
+        Points are converted to euros at the end. The better you perform in the selected block,
+        the higher your bonus (up to <strong>€4.00</strong>).
+      </p>
+    </div>`,
+  choices: ['Next →'],
+});
+
+// ── PAGE 2: Practice intro ─────────────────────────────────────────────────
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `
+    <div class="page">
+      <h1>Practice Round</h1>
+      <p>
+        Before the main experiment, you will complete a <strong>30-second practice round</strong>
+        to familiarise yourself with the task.
+      </p>
+      <p>
+        Press <strong>Z</strong> if you think there are more <strong>red</strong> dots.<br>
+        Press <strong>M</strong> if you think there are more <strong>blue</strong> dots.
+      </p>
+      <p>There is no gain or penalty during the practice round.</p>
+      <p style="margin-top:24px;">Press <strong>Begin Practice</strong> when ready.</p>
+    </div>`,
+  choices: ['Begin Practice'],
+});
+
+// ── PAGE 3: Practice round (30s) ──────────────────────────────────────────
+{
+  let practiceStartTime = null;
+  const dotColorRef = { value: 'red' };
+
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: '',
+    trial_duration: 1,
+    response_ends_trial: false,
+    on_start: function() { practiceStartTime = performance.now(); },
+  });
+
+  timeline.push({
+    timeline: makeTrial(dotColorRef, function() {}),
+    loop_function: function() {
+      return (performance.now() - practiceStartTime) < PRACTICE_DURATION_MS;
+    },
+  });
+}
+
+// ── PAGE 4: Practice complete ─────────────────────────────────────────────
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `
+    <div class="page">
+      <h1>Well done!</h1>
+      <p>You have completed the practice round.</p>
+      <p style="margin-top:16px;">
+        Next is a short <strong>performance check</strong>:
+        10 trials in 60 seconds.
+        You must answer at least <strong>7 out of 10 correctly</strong> to proceed.
+      </p>
+      <p style="margin-top:24px;">Press <strong>Begin Performance Check</strong> when ready.</p>
+    </div>`,
+  choices: ['Begin Performance Check'],
+});
+
+// ── PAGE 5: Performance check ─────────────────────────────────────────────
+{
+  let checkStartTime  = null;
+  let checkTrialCount = 0;
+  let checkCorrect    = 0;
+  let checkDone       = false;
+  const dotColorRef   = { value: 'red' };
+
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: '',
+    trial_duration: 1,
+    response_ends_trial: false,
+    on_start: function() {
+      checkStartTime  = performance.now();
+      checkTrialCount = 0;
+      checkCorrect    = 0;
+      checkDone       = false;
+    },
+  });
+
+  timeline.push({
+    timeline: makeTrial(dotColorRef, function(data) {
+      const correct = (data.response === 'z' ? 'red' : 'blue') === dotColorRef.value;
+      if (correct) checkCorrect++;
+      checkTrialCount++;
+      if (checkTrialCount >= PERF_CHECK_TRIALS) checkDone = true;
+    }),
+    loop_function: function() {
+      if (checkDone) return false;
+      if ((performance.now() - checkStartTime) >= PERF_CHECK_DURATION) { checkDone = true; return false; }
+      return true;
+    },
+  });
+
+  // ── PAGE 6: Performance check results ─────────────────────────────────
+  timeline.push({
+    type: jsPsychHtmlButtonResponse,
+    stimulus: function() {
+      const acc    = checkTrialCount > 0 ? checkCorrect / checkTrialCount : 0;
+      const passed = acc >= PERF_CHECK_MIN_ACC;
+      const pct    = Math.round(acc * 100);
+      if (passed) {
+        return `
+          <div class="check-result">
+            <h1 class="pass">Performance Check Passed ✓</h1>
+            <p>You answered <strong>${checkCorrect} out of ${checkTrialCount}</strong> correctly (${pct}%).</p>
+            <p>You may proceed to the main experiment.</p>
+          </div>`;
+      } else {
+        return `
+          <div class="check-result">
+            <h1 class="fail">Performance Check Failed</h1>
+            <p>You answered <strong>${checkCorrect} out of ${checkTrialCount}</strong> correctly (${pct}%).</p>
+            <p>A minimum accuracy of <strong>70%</strong> is required to participate.</p>
+            <p style="margin-top:24px;">
+              Unfortunately you are not eligible to continue this study.<br>
+              Please return your submission on Prolific.<br><br>
+              For questions, contact us at
+              <a href="mailto:${CONTACT_EMAIL}" style="color:var(--accent);">${CONTACT_EMAIL}</a>.
+            </p>
+          </div>`;
+      }
+    },
+    choices: function() {
+      const acc = checkTrialCount > 0 ? checkCorrect / checkTrialCount : 0;
+      return acc >= PERF_CHECK_MIN_ACC ? ['Continue to Experiment →'] : ['Exit'];
+    },
+    on_finish: function() {
+      const acc = checkTrialCount > 0 ? checkCorrect / checkTrialCount : 0;
+      if (acc < PERF_CHECK_MIN_ACC) {
+        jsPsych.endExperiment('Thank you. Please return your submission on Prolific.');
+      }
+    },
+  });
+}
+
+// ── BLOCKS 1–16 ───────────────────────────────────────────────────────────
 for (let blockIdx = 0; blockIdx < N_BLOCKS; blockIdx++) {
   const cond = blockOrder[blockIdx];
 
-  // Block start screen
+  // PAGE 7: Block start
   timeline.push({
     type: jsPsychHtmlButtonResponse,
     stimulus: `
       <div class="block-info">
         <h1>Block ${blockIdx + 1} of ${N_BLOCKS}</h1>
-        <div class="condition-label">${cond.label}</div>
+        <p style="color:var(--dim);margin-bottom:24px;">will commence now.</p>
         <table class="payoff-table">
           <tr><td class="label">Correct answer</td><td class="gain">+${cond.gain} pts</td></tr>
           <tr><td class="label">Wrong answer</td>  <td class="loss">−${cond.penalty} pts</td></tr>
         </table>
-        <p>This block lasts 90 seconds. Go at your own pace.</p>
+        <p>You have <strong>90 seconds</strong>. Do as many trials as you see fit.</p>
       </div>`,
     choices: ['Begin Block'],
   });
 
-  // Per-block state (let-scoped so each block gets its own closure)
+  // Per-block state — let-scoped so each iteration gets its own closure
   let blockStartTime      = null;
+  let blockStartTimestamp = null;
   let blockTrials         = [];
   let blockScore          = 0;
   let trialInBlock        = 0;
-  let blockStartTimestamp = null;
-  let currentDotColor     = 'red';
-  let cumulativeScore     = 0; // running total across all blocks up to this trial
+  const dotColorRef       = { value: 'red' };
 
-  // Mark block start time
   timeline.push({
     type: jsPsychHtmlKeyboardResponse,
     stimulus: '',
@@ -252,47 +459,15 @@ for (let blockIdx = 0; blockIdx < N_BLOCKS; blockIdx++) {
     },
   });
 
-  // ── Trial procedure ──
-  const trialFixation = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div class="fixation">+</div>',
-    choices: 'NO_KEYS',
-    trial_duration: FIXATION_MS,
-  };
-
-  const trialDots = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: function() {
-      currentDotColor = Math.random() < 0.5 ? 'red' : 'blue';
-      return `<canvas id="dot-canvas" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}"></canvas>
-              <div class="instruction-bar">More red dots → Z &nbsp;|&nbsp; More blue dots → M</div>`;
-    },
-    choices: ['z', 'm'],
-    response_ends_trial: true,
-    trial_duration: null,
-    on_load: function() {
-      const canvas = document.getElementById('dot-canvas');
-      const ctx    = canvas.getContext('2d');
-      const redCount = currentDotColor === 'red' ? RED_MAJORITY : N_DOTS - BLUE_MAJORITY;
-      const positions = generateGridPositions();
-      ctx.fillStyle = '#4a4a4a';
-      ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-      for (let i = 0; i < N_DOTS; i++) {
-        const [x, y] = positions[i];
-        ctx.beginPath();
-        ctx.arc(x, y, DOT_RADIUS, 0, 2 * Math.PI);
-        ctx.fillStyle = i < redCount ? '#e05555' : '#5588e0';
-        ctx.fill();
-      }
-    },
-    on_finish: function(data) {
-      // Key assignment (currently fixed; swap if you randomise z/m per block)
+  // PAGE 8: The block itself
+  timeline.push({
+    timeline: makeTrial(dotColorRef, function(data) {
       const KEY_ASSIGNMENT = 'z=red,m=blue';
       const responseColor  = data.response === 'z' ? 'red' : 'blue';
-      const correct        = responseColor === currentDotColor;
+      const correct        = responseColor === dotColorRef.value;
       const points         = correct ? cond.gain : -cond.penalty;
 
-      blockScore     += points;
+      blockScore      += points;
       cumulativeScore += points;
       trialInBlock++;
       globalTrialNumber++;
@@ -303,125 +478,160 @@ for (let blockIdx = 0; blockIdx < N_BLOCKS; blockIdx++) {
         global_trial_number:   globalTrialNumber,
         block_number:          blockIdx + 1,
         trial_number_in_block: trialInBlock,
-
         // Condition
-        condition_label: cond.label,
-        gain:            cond.gain,
-        penalty:         cond.penalty,
-        is_bonus_block:  blockIdx === bonusBlockIndex, // true/false — not shown to participant
-
+        condition_label:       cond.label,
+        gain:                  cond.gain,
+        penalty:               cond.penalty,
+        is_bonus_block:        blockIdx === bonusBlockIndex,
         // Stimulus & response
-        dot_majority:    currentDotColor,   // correct answer
-        response_key:    data.response,     // z or m
-        response_color:  responseColor,     // red or blue
-        key_assignment:  KEY_ASSIGNMENT,
-        correct:         correct,
-        rt:              data.rt,           // ms
-
+        dot_majority:          dotColorRef.value,
+        response_key:          data.response,
+        response_color:        responseColor,
+        key_assignment:        KEY_ASSIGNMENT,
+        correct:               correct,
+        rt:                    data.rt,
         // Scoring
-        points_this_trial:      points,
-        cumulative_score:       cumulativeScore,
-        block_score_at_end:     null,       // filled in after block ends
-
+        points_this_trial:     points,
+        cumulative_score:      cumulativeScore,
+        block_score_at_end:    null, // back-filled after block ends
         // Session
         block_start_timestamp: blockStartTimestamp,
         trial_timestamp:       new Date().toISOString(),
         user_agent:            USER_AGENT,
-        screen_resolution:     SCREEN_RESOLUTION,
+        screen_resolution:     SCREEN_RES,
       };
 
       blockTrials.push(trialRecord);
       allTrialData.push(trialRecord);
-    },
-  };
-
-  const trialITI = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '',
-    choices: 'NO_KEYS',
-    trial_duration: ITI_MS,
-  };
-
-  timeline.push({
-    timeline: [trialFixation, trialDots, trialITI],
+    }),
     loop_function: function() {
       return (performance.now() - blockStartTime) < BLOCK_DURATION_MS;
     },
   });
 
-  // Block end screen
+  // PAGE 9: Block end
   timeline.push({
-    type: jsPsychHtmlButtonResponse,
+    type: jsPsychHtmlKeyboardResponse,
     stimulus: function() {
       const correct = blockTrials.filter(t =>  t.correct).length;
       const wrong   = blockTrials.filter(t => !t.correct).length;
       const total   = blockTrials.length;
-      const gains   = blockTrials.filter(t =>  t.correct).reduce((s, t) => s + t.gain,    0);
-      const losses  = blockTrials.filter(t => !t.correct).reduce((s, t) => s + t.penalty, 0);
-      const net     = gains - losses;
+      const net     = blockScore;
 
-      // Back-fill block_score_at_end into this block's trial records
+      // Back-fill block score into all trial records for this block
       blockScores[blockIdx] = net;
       blockTrials.forEach(t => t.block_score_at_end = net);
 
+      const hasNext = blockIdx < N_BLOCKS - 1;
       return `
         <div class="block-end">
-          <h1>Block ${blockIdx + 1} Complete</h1>
-          <div class="score-line">Trials: <span>${total}</span></div>
-          <div class="score-line">Correct: <span class="score-val">${correct}</span> &nbsp;|&nbsp; Wrong: <span class="penalty-val">${wrong}</span></div>
-          <div class="score-line">Points gained: <span class="score-val">+${gains}</span></div>
-          <div class="score-line">Points lost: <span class="penalty-val">−${losses}</span></div>
-          <div class="score-line" style="font-size:1.4em;margin-top:16px;">
-            Block score: <span class="${net >= 0 ? 'score-val' : 'penalty-val'}">${net > 0 ? '+' : ''}${net}</span>
+          <h1>Block ${blockIdx + 1} Finished</h1>
+          <div class="score-line">Trials completed: <strong>${total}</strong></div>
+          <div class="score-line">
+            Correct: <span class="score-val">${correct}</span>
+            &nbsp;|&nbsp;
+            Incorrect: <span class="penalty-val">${wrong}</span>
           </div>
-          <p>Press Continue when ready.</p>
+          <div class="score-line" style="font-size:1.3em;margin-top:16px;">
+            Block score: <span class="${net >= 0 ? 'score-val' : 'penalty-val'}">${net > 0 ? '+' : ''}${net} pts</span>
+          </div>
+          <p style="margin-top:28px;">
+            ${hasNext
+              ? `Block <strong>${blockIdx + 2}</strong> is next.`
+              : `This was the final block.`}
+            <br>Press any key to continue.
+          </p>
         </div>`;
-      // NOTE: bonus block not flagged here — revealed only at end
     },
-    choices: ['Continue'],
+    choices: 'ALL_KEYS',
   });
 }
 
-// ─── END SCREEN ────────────────────────────────────────────────────────────
-function showEndScreen() {
-  const bonusRaw     = blockScores[bonusBlockIndex] || 0;
-  const bonusClamped = Math.max(0, bonusRaw);
+// ── SECOND TO LAST: Final results ─────────────────────────────────────────
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: function() {
+    const bonusRaw     = blockScores[bonusBlockIndex] || 0;
+    const bonusClamped = Math.max(0, bonusRaw);
+    const bonusEuros   = Math.min(4.0, (bonusClamped / REF_MAX) * 4.0).toFixed(2);
+    const bonusCond    = blockOrder[bonusBlockIndex];
+    const bonusTrials  = allTrialData.filter(t => t.block_number === bonusBlockIndex + 1);
+    const bonusCorrect = bonusTrials.filter(t =>  t.correct).length;
+    const bonusWrong   = bonusTrials.filter(t => !t.correct).length;
+    const bonusTotal   = bonusTrials.length;
 
-  // TODO: calibrate REF_MAX from pilot data
-  const REF_MAX     = 200;
-  const bonusEuros  = Math.min(4.0, (bonusClamped / REF_MAX) * 4.0).toFixed(2);
+    return `
+      <div class="page">
+        <h1>All Blocks Complete</h1>
+        <p>
+          At the beginning of the experiment,
+          <strong>Block ${bonusBlockIndex + 1}</strong>
+          was randomly pre-selected to determine your bonus payment.
+        </p>
+        <p>
+          This block had a reward of <span class="gain-val">+${bonusCond.gain} pts</span>
+          for correct answers and a penalty of <span class="loss-val">−${bonusCond.penalty} pts</span>
+          for wrong answers.
+        </p>
+        <p>
+          In this block, you completed <strong>${bonusTotal} trials</strong>,
+          of which <span class="gain-val">${bonusCorrect} were correct</span>
+          and <span class="loss-val">${bonusWrong} were incorrect</span>.
+        </p>
+        <p>
+          This gives a score of <strong>${bonusRaw} points</strong>,
+          which converts to a bonus of <strong>€${bonusEuros}</strong>.
+        </p>
+        <p style="margin-top:16px;">This bonus will be added to your base show-up fee on Prolific.</p>
+      </div>`;
+  },
+  choices: ['Continue →'],
+  on_finish: function() {
+    const bonusRaw   = blockScores[bonusBlockIndex] || 0;
+    const bonusEuros = Math.min(4.0, (Math.max(0, bonusRaw) / REF_MAX) * 4.0).toFixed(2);
 
-  document.body.innerHTML = `
-    <div class="end-screen">
-      <h1>Task Complete</h1>
-      <p>Thank you for participating.</p>
-      <p style="margin-top:24px;">Your bonus block was: <strong>Block ${bonusBlockIndex + 1}</strong></p>
-      <p>Bonus block score: <strong>${bonusRaw} pts</strong></p>
-      <p>Estimated bonus: <strong>€${bonusEuros}</strong></p>
-      <p style="margin-top:24px;color:var(--dim);">Please proceed to end the experiment.</p>
-    </div>`;
+    // ── POST to backend — uncomment when endpoint is ready ──
+    /*
+    fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        participant_id: PARTICIPANT_ID,
+        bonus_block:    bonusBlockIndex + 1,
+        bonus_score:    bonusRaw,
+        bonus_euros:    bonusEuros,
+        trials:         allTrialData,
+      }),
+    }).then(r => r.json()).then(console.log).catch(console.error);
+    */
 
-  // ── POST to backend ──
-  // Uncomment and point at your PHP endpoint when ready
-  /*
-  fetch('save_data.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      participant_id: PARTICIPANT_ID,
-      bonus_block:    bonusBlockIndex + 1,
-      bonus_score:    bonusRaw,
-      bonus_euros:    bonusEuros,
-      trials:         allTrialData,
-    }),
-  }).then(r => r.json()).then(console.log).catch(console.error);
-  */
+    console.log('Participant:', PARTICIPANT_ID);
+    console.log('Bonus block:', bonusBlockIndex + 1, '| Score:', bonusRaw, '| €', bonusEuros);
+    console.log('Block scores:', blockScores);
+    console.log('All trial data:', allTrialData);
+  },
+});
 
-  console.log('Participant:', PARTICIPANT_ID);
-  console.log('Bonus block:', bonusBlockIndex + 1, '| Score:', bonusRaw, '| €', bonusEuros);
-  console.log('All trial data:', allTrialData);
-  console.log('Block scores:', blockScores);
-}
+// ── LAST PAGE: Thank you ───────────────────────────────────────────────────
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `
+    <div class="page">
+      <h1>Thank You</h1>
+      <p>Your participation in DCT1 is greatly appreciated.</p>
+      <p style="margin-top:16px;">
+        For any questions, comments, or feedback, please
+        <a href="mailto:${CONTACT_EMAIL}" style="color:var(--accent);">click here</a>
+        or write to <strong>${CONTACT_EMAIL}</strong>.
+      </p>
+      <p style="margin-top:24px;color:var(--dim);">You may now close this window.</p>
+    </div>`,
+  choices: ['Close'],
+  on_finish: function() {
+    // Redirect to Prolific completion URL when ready:
+    // window.location = 'https://app.prolific.com/submissions/complete?cc=XXXXXXXX';
+  },
+});
 
 // ─── RUN ───────────────────────────────────────────────────────────────────
 jsPsych.run(timeline);
